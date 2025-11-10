@@ -1,0 +1,923 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Academia Hola Mundo - Formación Digital</title>
+    
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    
+    <!-- Font Awesome para iconos -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --azul-oscuro: #024959;
+            --negro: #000000;
+            --amarillo-dorado: #f2c12e;
+            --azul-celeste: #04adbf;
+            --verde-brillante: #3bd952;
+            --blanco: #ffffff;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            line-height: 1.6;
+            color: var(--negro);
+            overflow-x: hidden;
+        }
+
+        /* Header */
+        header {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            background: rgba(2, 73, 89, 0.95);
+            backdrop-filter: blur(10px);
+            z-index: 1000;
+            box-shadow: 0 2px 20px rgba(0, 0, 0, 0.1);
+            transition: all 0.3s ease;
+        }
+
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1rem 5%;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .logo {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--blanco);
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            gap: 0.8rem;
+        }
+
+        .logo img {
+            height: 40px;
+            width: auto;
+            transition: transform 0.3s ease;
+        }
+
+        .logo:hover img {
+            transform: scale(1.05);
+        }
+
+        .logo-text {
+            display: flex;
+            flex-direction: column;
+            line-height: 1.1;
+        }
+
+        .logo-text span {
+            font-size: 0.8rem;
+            opacity: 0.9;
+        }
+
+        .menu-nav {
+            display: flex;
+            list-style: none;
+            gap: 2rem;
+            align-items: center;
+        }
+
+        .menu-nav a {
+            color: var(--blanco);
+            text-decoration: none;
+            font-weight: 400;
+            transition: color 0.3s ease;
+            position: relative;
+        }
+
+        .menu-nav a::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: var(--amarillo-dorado);
+            transition: width 0.3s ease;
+        }
+
+        .menu-nav a:hover::after {
+            width: 100%;
+        }
+
+        .btn-inscripcion {
+            background: var(--amarillo-dorado);
+            color: var(--negro);
+            padding: 0.5rem 1.5rem;
+            border-radius: 25px;
+            text-decoration: none;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px rgba(242, 193, 46, 0.3);
+        }
+
+        .btn-inscripcion:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(242, 193, 46, 0.4);
+        }
+
+        /* Hero Section */
+        .hero {
+            height: 100vh;
+            background: linear-gradient(135deg, var(--azul-oscuro) 0%, var(--negro) 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .particles {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            overflow: hidden;
+        }
+
+        .particle {
+            position: absolute;
+            background: rgba(4, 173, 191, 0.1);
+            border-radius: 50%;
+            animation: float 20s infinite linear;
+        }
+
+        @keyframes float {
+            0% {
+                transform: translateY(100vh) rotate(0deg);
+                opacity: 0;
+            }
+            10% {
+                opacity: 1;
+            }
+            90% {
+                opacity: 1;
+            }
+            100% {
+                transform: translateY(-100vh) rotate(360deg);
+                opacity: 0;
+            }
+        }
+
+        .hero-content {
+            text-align: center;
+            color: var(--blanco);
+            z-index: 2;
+            padding: 0 20px;
+            animation: fadeInUp 1s ease;
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .hero h1 {
+            font-size: 3rem;
+            font-weight: 700;
+            margin-bottom: 1rem;
+            line-height: 1.2;
+        }
+
+        .hero .highlight {
+            color: var(--amarillo-dorado);
+        }
+
+        .hero p {
+            font-size: 1.3rem;
+            margin-bottom: 2rem;
+            opacity: 0.9;
+        }
+
+        .hero-buttons {
+            display: flex;
+            gap: 1rem;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        .btn {
+            padding: 1rem 2rem;
+            border-radius: 30px;
+            text-decoration: none;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            display: inline-block;
+            border: none;
+            cursor: pointer;
+            font-size: 1rem;
+        }
+
+        .btn-primary {
+            background: var(--azul-celeste);
+            color: var(--blanco);
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 25px rgba(4, 173, 191, 0.3);
+        }
+
+        .btn-secondary {
+            background: var(--amarillo-dorado);
+            color: var(--negro);
+        }
+
+        .btn-secondary:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 25px rgba(242, 193, 46, 0.4);
+        }
+
+        /* Sección de Cursos */
+        .cursos {
+            padding: 5rem 5%;
+            background: var(--blanco);
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 2.5rem;
+            font-weight: 700;
+            margin-bottom: 3rem;
+            color: var(--azul-oscuro);
+        }
+
+        .cursos-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 2rem;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .curso-card {
+            background: var(--blanco);
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.1);
+            transition: all 0.3s ease;
+            position: relative;
+        }
+
+        .curso-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 4px;
+            background: linear-gradient(90deg, var(--azul-celeste), var(--verde-brillante));
+            z-index: 1;
+        }
+
+        .curso-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.15);
+        }
+
+        .curso-image {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+            transition: transform 0.3s ease;
+        }
+
+        .curso-card:hover .curso-image {
+            transform: scale(1.05);
+        }
+
+        .curso-content {
+            padding: 2rem;
+        }
+
+        .curso-card h3 {
+            font-size: 1.3rem;
+            margin-bottom: 1rem;
+            color: var(--azul-oscuro);
+        }
+
+        .curso-card p {
+            color: #666;
+            margin-bottom: 1.5rem;
+            line-height: 1.6;
+        }
+
+        .btn-ver-mas {
+            background: transparent;
+            color: var(--azul-celeste);
+            border: 2px solid var(--azul-celeste);
+            padding: 0.5rem 1.5rem;
+            border-radius: 20px;
+            text-decoration: none;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            display: inline-block;
+        }
+
+        .btn-ver-mas:hover {
+            background: var(--azul-celeste);
+            color: var(--blanco);
+            transform: translateX(5px);
+        }
+
+        /* Sobre Nosotros */
+        .sobre-nosotros {
+            padding: 5rem 5%;
+            background: linear-gradient(135deg, rgba(2, 73, 89, 0.05) 0%, rgba(0, 0, 0, 0.02) 100%);
+        }
+
+        .sobre-content {
+            max-width: 900px;
+            margin: 0 auto;
+            text-align: center;
+        }
+
+        .sobre-content p {
+            font-size: 1.2rem;
+            line-height: 1.8;
+            color: #555;
+            margin-bottom: 1.5rem;
+        }
+
+        /* Precios */
+        .precios {
+            padding: 5rem 5%;
+            background: linear-gradient(135deg, rgba(242, 193, 46, 0.1) 0%, rgba(242, 193, 46, 0.05) 100%);
+        }
+
+        .precios-content {
+            max-width: 1000px;
+            margin: 0 auto;
+            text-align: center;
+        }
+
+        .precio-destacado {
+            font-size: 2.5rem;
+            font-weight: 700;
+            color: var(--amarillo-dorado);
+            margin-bottom: 2rem;
+        }
+
+        .tabla-modalidades {
+            display: flex;
+            justify-content: center;
+            gap: 2rem;
+            margin: 3rem 0;
+            flex-wrap: wrap;
+        }
+
+        .modalidad-card {
+            background: var(--blanco);
+            padding: 2rem;
+            border-radius: 15px;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.1);
+            flex: 1;
+            min-width: 250px;
+            transition: all 0.3s ease;
+        }
+
+        .modalidad-card:hover {
+            transform: scale(1.05);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.15);
+        }
+
+        .modalidad-card h4 {
+            color: var(--azul-oscuro);
+            margin-bottom: 1rem;
+            font-size: 1.3rem;
+        }
+
+        .modalidad-card ul {
+            list-style: none;
+            text-align: left;
+        }
+
+        .modalidad-card li {
+            padding: 0.5rem 0;
+            color: #666;
+        }
+
+        .modalidad-card li i {
+            color: var(--verde-brillante);
+            margin-right: 0.5rem;
+        }
+
+        /* Testimonios */
+        .testimonios {
+            padding: 5rem 5%;
+            background: var(--blanco);
+        }
+
+        .testimonios-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .testimonio-card {
+            background: linear-gradient(135deg, rgba(4, 173, 191, 0.05) 0%, rgba(59, 217, 82, 0.05) 100%);
+            padding: 2rem;
+            border-radius: 15px;
+            text-align: center;
+            transition: all 0.3s ease;
+        }
+
+        .testimonio-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+        }
+
+        .testimonio-avatar {
+            width: 80px;
+            height: 80px;
+            border-radius: 50%;
+            margin: 0 auto 1rem;
+            background: linear-gradient(135deg, var(--azul-celeste), var(--verde-brillante));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--blanco);
+            font-size: 2rem;
+        }
+
+        .testimonio-text {
+            font-style: italic;
+            color: #666;
+            margin-bottom: 1rem;
+            line-height: 1.6;
+        }
+
+        .testimonio-author {
+            font-weight: 600;
+            color: var(--azul-oscuro);
+        }
+
+        /* Footer */
+        footer {
+            background: linear-gradient(135deg, var(--azul-oscuro) 0%, var(--negro) 100%);
+            color: var(--blanco);
+            padding: 3rem 5%;
+            text-align: center;
+        }
+
+        .footer-content {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .social-links {
+            display: flex;
+            justify-content: center;
+            gap: 2rem;
+            margin-bottom: 2rem;
+        }
+
+        .social-links a {
+            color: var(--blanco);
+            font-size: 1.5rem;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 45px;
+            height: 45px;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.1);
+        }
+
+        .social-links a:hover {
+            color: var(--amarillo-dorado);
+            transform: translateY(-3px);
+            background: rgba(242, 193, 46, 0.2);
+        }
+
+        .footer-info {
+            margin-bottom: 1rem;
+            opacity: 0.9;
+        }
+
+        .footer-info p {
+            margin: 0.5rem 0;
+        }
+
+        .whatsapp-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            background: #25D366;
+            color: white;
+            padding: 0.8rem 1.5rem;
+            border-radius: 25px;
+            text-decoration: none;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            margin: 1rem 0;
+        }
+
+        .whatsapp-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(37, 211, 102, 0.3);
+        }
+
+        .footer-legal {
+            opacity: 0.7;
+            font-size: 0.9rem;
+        }
+
+        /* Mobile Menu */
+        .mobile-menu-toggle {
+            display: none;
+            color: var(--blanco);
+            font-size: 1.5rem;
+            cursor: pointer;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .menu-nav {
+                display: none;
+                position: absolute;
+                top: 100%;
+                left: 0;
+                width: 100%;
+                background: rgba(2, 73, 89, 0.98);
+                flex-direction: column;
+                padding: 2rem;
+                box-shadow: 0 5px 20px rgba(0, 0, 0, 0.2);
+            }
+
+            .menu-nav.active {
+                display: flex;
+            }
+
+            .mobile-menu-toggle {
+                display: block;
+            }
+
+            .hero h1 {
+                font-size: 2rem;
+            }
+
+            .hero p {
+                font-size: 1.1rem;
+            }
+
+            .section-title {
+                font-size: 2rem;
+            }
+
+            .tabla-modalidades {
+                flex-direction: column;
+            }
+
+            .logo-text {
+                display: none;
+            }
+        }
+
+        /* Animaciones de scroll */
+        .scroll-animate {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 0.8s ease;
+        }
+
+        .scroll-animate.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <nav>
+            <a href="#" class="logo">
+                <img src="logo.png">
+                <div class="logo-text">
+                    Academia Hola Mundo
+                    <span>Formación Digital</span>
+                </div>
+            </a>
+            <ul class="menu-nav" id="menuNav">
+                <li><a href="#inicio">Inicio</a></li>
+                <li><a href="#cursos">Cursos</a></li>
+                <li><a href="#modalidades">Modalidades</a></li>
+                <li><a href="#inscripciones">Inscripciones</a></li>
+                <li><a href="#contacto">Contacto</a></li>
+                <li><a href="#inscripciones" class="btn-inscripcion">¡Ya abrimos! Inscríbete ahora</a></li>
+            </ul>
+            <div class="mobile-menu-toggle" id="mobileMenuToggle">
+                <i class="fas fa-bars"></i>
+            </div>
+        </nav>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero" id="inicio">
+        <div class="particles" id="particles"></div>
+        <div class="hero-content">
+            <h1>¡Ya abrimos en <span class="highlight">San Salvador</span> y modalidad <span class="highlight">virtual</span>!</h1>
+            <p>Aprende, crea y transforma tu futuro con nuestros cursos digitales.</p>
+            <div class="hero-buttons">
+                <a href="#cursos" class="btn btn-primary">Ver cursos</a>
+                <a href="#inscripciones" class="btn btn-secondary">Inscribirme ahora</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Sección de Cursos -->
+    <section class="cursos scroll-animate" id="cursos">
+        <h2 class="section-title">Nuestros Cursos</h2>
+        <div class="cursos-grid">
+            <div class="curso-card">
+                <img src="1.png" alt="Introducción a la Programación con Python" class="curso-image">
+                <div class="curso-content">
+                    <h3>Introducción a la Programación con Python</h3>
+                    <p>Aprende los fundamentos de la programación con uno de los lenguajes más versátiles y demandados del mercado.</p>
+                    <a href="#" class="btn-ver-mas">Ver más</a>
+                </div>
+            </div>
+            <div class="curso-card">
+                <img src="2.png" alt="Bases de Datos Relacionales con SQL Server Express" class="curso-image">
+                <div class="curso-content">
+                    <h3>Bases de Datos Relacionales con SQL Server Express</h3>
+                    <p>Dominia el manejo de datos y aprende a diseñar y administrar bases de datos relacionales eficientes.</p>
+                    <a href="#" class="btn-ver-mas">Ver más</a>
+                </div>
+            </div>
+            <div class="curso-card">
+                <img src="3.png" class="curso-image">
+                <div class="curso-content">
+                    <h3>Diseño Gráfico para Principiantes (con Canva)</h3>
+                    <p>Crea diseños profesionales sin experiencia previa utilizando herramientas intuitivas y modernas.</p>
+                    <a href="#" class="btn-ver-mas">Ver más</a>
+                </div>
+            </div>
+            <div class="curso-card">
+                <img src="4.png" alt="Edición de Videos Creativa" class="curso-image">
+                <div class="curso-content">
+                    <h3>Edición de Videos Creativa (con Filmora)</h3>
+                    <p>Transforma tus ideas en videos impactantes aprendiendo técnicas de edición profesional.</p>
+                    <a href="#" class="btn-ver-mas">Ver más</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Sobre Nosotros -->
+    <section class="sobre-nosotros scroll-animate">
+        <div class="sobre-content">
+            <h2 class="section-title">Sobre Nosotros</h2>
+            <p>En la Academia Hola Mundo formamos a nuevos creadores digitales.</p>
+            <p>Nuestros cursos combinan teoría, práctica y proyectos reales.</p>
+            <p>Con modalidad presencial en San Salvador y 100% virtual, aprender nunca fue tan fácil.</p>
+        </div>
+    </section>
+
+    <!-- Precios -->
+    <section class="precios scroll-animate" id="modalidades">
+        <div class="precios-content">
+            <h2 class="section-title">Precios y Promoción</h2>
+            <div class="precio-destacado">Cursos desde $55.99 USD — ¡Aprovecha nuestra promoción de apertura!</div>
+            <a href="#inscripciones" class="btn btn-secondary" style="font-size: 1.2rem; padding: 1rem 3rem;">Inscríbete ahora</a>
+            
+            <div class="tabla-modalidades">
+                <div class="modalidad-card">
+                    <h4><i class="fas fa-building"></i> Presencial</h4>
+                    <ul>
+                        <li><i class="fas fa-check"></i> Clases en San Salvador</li>
+                        <li><i class="fas fa-check"></i> Interacción directa</li>
+                        <li><i class="fas fa-check"></i> Material físico incluido</li>
+                        <li><i class="fas fa-check"></i> Acceso a laboratorios</li>
+                    </ul>
+                </div>
+                <div class="modalidad-card">
+                    <h4><i class="fas fa-laptop"></i> Virtual</h4>
+                    <ul>
+                        <li><i class="fas fa-check"></i> Aprende desde casa</li>
+                        <li><i class="fas fa-check"></i> Horarios flexibles</li>
+                        <li><i class="fas fa-check"></i> Grabaciones de clases</li>
+                        <li><i class="fas fa-check"></i> Foro de estudiantes</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Testimonios -->
+    <section class="testimonios scroll-animate">
+        <h2 class="section-title">Lo que dicen nuestros estudiantes</h2>
+        <div class="testimonios-grid">
+            <div class="testimonio-card">
+                <div class="testimonio-avatar">
+                    <i class="fas fa-user"></i>
+                </div>
+                <p class="testimonio-text">"La Academia Hola Mundo cambió mi vida profesional. Aprendí a programar desde cero y ahora trabajo como desarrollador."</p>
+                <p class="testimonio-author">- Carlos Martínez</p>
+            </div>
+            <div class="testimonio-card">
+                <div class="testimonio-avatar">
+                    <i class="fas fa-user"></i>
+                </div>
+                <p class="testimonio-text">"Los cursos son muy prácticos y los profesores excelentes. Recomiendo 100% la modalidad virtual."</p>
+                <p class="testimonio-author">- Ana López</p>
+            </div>
+            <div class="testimonio-card">
+                <div class="testimonio-avatar">
+                    <i class="fas fa-user"></i>
+                </div>
+                <p class="testimonio-text">"Aprendí diseño gráfico y ahora tengo mi propia agencia. ¡Gracias Academia Hola Mundo!"</p>
+                <p class="testimonio-author">- Roberto Silva</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer id="contacto">
+        <div class="footer-content">
+            <div class="social-links">
+                <a href="https://www.facebook.com/profile.php?id=61582763857815" target="_blank" title="Facebook">
+                    <i class="fab fa-facebook-f"></i>
+                </a>
+                <a href="https://www.instagram.com/hola_mundo_academy/" target="_blank" title="Instagram">
+                    <i class="fab fa-instagram"></i>
+                </a>
+                <a href="https://wa.me/50376172183" target="_blank" title="WhatsApp">
+                    <i class="fab fa-whatsapp"></i>
+                </a>
+            </div>
+            
+            <a href="https://wa.me/50376172183" target="_blank" class="whatsapp-btn">
+                <i class="fab fa-whatsapp"></i>
+                +503 7617 2183
+            </a>
+            
+            <div class="footer-info">
+                <p><i class="fas fa-map-marker-alt"></i> San Salvador, El Salvador</p>
+                <p><i class="fas fa-envelope"></i> info@academiaholamundo.com</p>
+            </div>
+            <div class="footer-legal">
+                <p>© 2025 Academia Hola Mundo — Todos los derechos reservados.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Partículas animadas en el hero
+        function createParticles() {
+            const particlesContainer = document.getElementById('particles');
+            const particleCount = 50;
+            
+            for (let i = 0; i < particleCount; i++) {
+                const particle = document.createElement('div');
+                particle.className = 'particle';
+                
+                const size = Math.random() * 60 + 20;
+                particle.style.width = size + 'px';
+                particle.style.height = size + 'px';
+                particle.style.left = Math.random() * 100 + '%';
+                particle.style.animationDelay = Math.random() * 20 + 's';
+                particle.style.animationDuration = (Math.random() * 20 + 20) + 's';
+                
+                particlesContainer.appendChild(particle);
+            }
+        }
+
+        // Menú móvil
+        document.getElementById('mobileMenuToggle').addEventListener('click', function() {
+            const menuNav = document.getElementById('menuNav');
+            menuNav.classList.toggle('active');
+            
+            const icon = this.querySelector('i');
+            if (menuNav.classList.contains('active')) {
+                icon.classList.remove('fa-bars');
+                icon.classList.add('fa-times');
+            } else {
+                icon.classList.remove('fa-times');
+                icon.classList.add('fa-bars');
+            }
+        });
+
+        // Smooth scroll para enlaces
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                    
+                    // Cerrar menú móvil si está abierto
+                    const menuNav = document.getElementById('menuNav');
+                    if (menuNav.classList.contains('active')) {
+                        menuNav.classList.remove('active');
+                        document.querySelector('.mobile-menu-toggle i').classList.remove('fa-times');
+                        document.querySelector('.mobile-menu-toggle i').classList.add('fa-bars');
+                    }
+                }
+            });
+        });
+
+        // Animaciones al hacer scroll
+        function handleScrollAnimation() {
+            const elements = document.querySelectorAll('.scroll-animate');
+            
+            elements.forEach(element => {
+                const elementTop = element.getBoundingClientRect().top;
+                const elementBottom = element.getBoundingClientRect().bottom;
+                
+                if (elementTop < window.innerHeight && elementBottom > 0) {
+                    element.classList.add('active');
+                }
+            });
+        }
+
+        // Cambiar estilo del header al hacer scroll
+        function handleHeaderScroll() {
+            const header = document.querySelector('header');
+            if (window.scrollY > 100) {
+                header.style.background = 'rgba(2, 73, 89, 0.98)';
+                header.style.boxShadow = '0 5px 30px rgba(0, 0, 0, 0.2)';
+            } else {
+                header.style.background = 'rgba(2, 73, 89, 0.95)';
+                header.style.boxShadow = '0 2px 20px rgba(0, 0, 0, 0.1)';
+            }
+        }
+
+        // Inicializar
+        window.addEventListener('load', () => {
+            createParticles();
+            handleScrollAnimation();
+        });
+
+        window.addEventListener('scroll', () => {
+            handleScrollAnimation();
+            handleHeaderScroll();
+        });
+
+        // Efecto hover en las tarjetas de cursos
+        document.querySelectorAll('.curso-card').forEach(card => {
+            card.addEventListener('mouseenter', function() {
+                this.style.transform = 'translateY(-10px) scale(1.02)';
+            });
+            
+            card.addEventListener('mouseleave', function() {
+                this.style.transform = 'translateY(0) scale(1)';
+            });
+        });
+
+        // Animación de entrada para el hero
+        window.addEventListener('DOMContentLoaded', () => {
+            const heroContent = document.querySelector('.hero-content');
+            heroContent.style.opacity = '0';
+            heroContent.style.transform = 'translateY(30px)';
+            
+            setTimeout(() => {
+                heroContent.style.transition = 'all 1s ease';
+                heroContent.style.opacity = '1';
+                heroContent.style.transform = 'translateY(0)';
+            }, 300);
+        });
+
+        // Preload de imágenes para mejor rendimiento
+        const imageUrls = [
+            'https://scontent.fsal1-2.fna.fbcdn.net/v/t39.30808-6/462424233_122103659757092128_5039298686195348762_n.jpg',
+            'https://scontent.fsal1-2.fna.fbcdn.net/v/t39.30808-6/462424233_122103660867092128_5039298686195348762_n.jpg',
+            'https://scontent.fsal1-2.fna.fbcdn.net/v/t39.30808-6/462424233_122103661059092128_5039298686195348762_n.jpg',
+            'https://scontent.fsal1-2.fna.fbcdn.net/v/t39.30808-6/462424233_122103661209092128_5039298686195348762_n.jpg',
+            'https://scontent.fsal1-2.fna.fbcdn.net/v/t39.30808-6/462424233_122103661401092128_5039298686195348762_n.jpg'
+        ];
+
+        imageUrls.forEach(url => {
+            const img = new Image();
+            img.src = url;
+        });
+    </script>
+</body>
+</html>
